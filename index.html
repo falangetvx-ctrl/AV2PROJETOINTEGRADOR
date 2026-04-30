@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apostila Falange — Redação Funcional 2ª série </title>
+
+  <style>
+    :root{
+      --paper:#fffdf2;
+      --ink:#1f2937;
+      --brown:#8d6e63;
+      --green:#66bb6a;
+      --sky:#4fc3f7;
+      --blue:#2563eb;
+      --yellow:#facc15;
+      --orange:#f97316;
+      --violet:#7c3aed;
+      --red:#ef4444;
+      --border:#111827;
+      --shadow:0 10px 30px rgba(0,0,0,.18);
+    }
+
+    *{ box-sizing:border-box; }
+
+    html, body{
+      margin:0;
+      padding:0;
+      max-width:100%;
+      overflow-x:auto;
+      overflow-y:auto;
+    }
+
+    body{
+      background:#f1f8e9;
+      font-family:"Segoe UI", Arial, sans-serif;
+      color:var(--ink);
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+
+    .topbar{
+      width:210mm;
+      max-width:calc(100vw - 16px);
+      margin:12px auto;
+      background:#fff;
+      padding:10px 14px;
+      border:2px solid #bbf7d0;
+      border-radius:14px;
+      box-shadow:var(--shadow);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .topbar strong{ color:var(--brown); font-size:15px; }
+
+    .print-btn{
+      border:none;
+      background:linear-gradient(135deg, var(--brown), var(--green));
+      color:#fff;
+      font-weight:900;
+      font-size:15px;
+      padding:10px 18px;
+      border-radius:999px;
+      cursor:pointer;
+    }
+
+    /* =========================================================
+       CORREÇÃO PREMIUM:
+       - A4 real na impressão
+       - atividades encaixadas em páginas com pouco espaço vazio
+       - sem corte
+       - no celular, páginas crescem e não cortam
+    ========================================================= */
+
+    .page{
+      width:210mm;
+      min-height:297mm;
+      margin:0 auto 12px auto;
+      padding:9mm 10mm 14mm 10mm;
+      background:var(--paper);
+      position:relative;
+      overflow:visible;
+      box-shadow:var(--shadow);
+      break-after:page;
+      page-break-after:always;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .page::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 16% 6%, rgba(102,187,106,.17), transparent 22%),
+        radial-gradient(circle at 88% 12%, rgba(79,195,247,.13), transparent 24%),
+        radial-gradient(circle at 9% 92%, rgba(141,110,99,.10), transparent 24%);
+      pointer-events:none;
+    }
+
+    .content{
+      position:relative;
+      z-index:1;
+      flex:1;
+    }
+
+    .header{
+      border:2px solid var(--border);
+      border-radius:14px;
+      background:#fff;
+      padding:7px 10px;
+      text-align:center;
+      margin-bottom:7px;
+      break-inside:avoid;
+      page-break-inside:avoid;
+    }
+
+    .kicker{
+      font-size:10.5px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--brown);
+    }
+
+    h1{
+      margin:2px 0;
+      color:var(--brown);
+      font-size:22px;
+      line-height:1.05;
+    }
+
+    .subtitle{
+      margin:0;
+      font-size:12px;
+      font-weight:800;
+      color:#374151;
+    }
+
+    .bars{
+      display:flex;
+      gap:5px;
+      margin:6px auto 0 auto;
+      justify-content:center;
+    }
+
+    .bar{ width:42px; height:6px; border-radius:999px; }
+    .brown{background:var(--brown);}
+    .green{background:var(--green);}
+    .sky{background:var(--sky);}
+    .yellow{background:var(--yellow);}
+    .violet{background:var(--violet);}
+
+    .student-box{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:6px;
+      background:#fff;
+      border:2px dashed var(--green);
+      border-radius:12px;
+      padding:6px 7px;
+      margin-bottom:6px;
+      break-inside:avoid;
+      page-break-inside:avoid;
+    }
+
+    .student-box .full{ grid-column:1 / -1; }
+
+    .line{
+      border-bottom:2px solid #111827;
+      height:21px;
+      font-size:12px;
+      font-weight:800;
+      display:flex;
+      align-items:flex-end;
+    }
+
+    .section{
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius:12px;
+      padding:7px 9px;
+      margin:5px 0;
+      page-break-inside:avoid;
+      break-inside:avoid;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      margin:0 0 4px 0;
+      color:#111827;
+      font-size:15.5px;
+      line-height:1.12;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:3px 8px;
+      border-radius:999px;
+      background:var(--brown);
+      color:#fff;
+      font-size:10px;
+      font-weight:900;
+      text-transform:uppercase;
+      white-space:nowrap;
+    }
+
+    .badge.green{ background:var(--green); color:#0b2a12; }
+    .badge.sky{ background:var(--sky); color:#0b2a3a; }
+    .badge.blue{ background:var(--blue); }
+    .badge.orange{ background:var(--orange); }
+    .badge.violet{ background:var(--violet); }
+    .badge.gold{ background:var(--yellow); color:#111; }
+    .badge.dark{ background:#111827; }
+    .badge.red{ background:var(--red); }
+
+    p{
+      margin:3px 0;
+      line-height:1.2;
+      font-size:12.4px;
+    }
+
+    .explain{
+      background:#e8f5e9;
+      border-left:5px solid var(--green);
+      padding:6px 8px;
+      border-radius:9px;
+      font-size:12.4px;
+      line-height:1.22;
+    }
+
+    .highlight{
+      color:var(--brown);
+      font-size:17px;
+      font-weight:1000;
+    }
+
+    .word-bank{
+      display:flex;
+      flex-wrap:wrap;
+      gap:5px;
+      margin:5px 0;
+    }
+
+    .word{
+      border:2px solid #86efac;
+      background:#f0fdf4;
+      padding:4px 10px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:12px;
+    }
+
+    .write-line{
+      height:22px;
+      border-bottom:2px solid #111827;
+      margin-top:2px;
+    }
+
+    .big-line{
+      height:28px;
+      border-bottom:2px solid #111827;
+      margin-top:3px;
+    }
+
+    .paragraph-line{
+      height:26px;
+      border-bottom:2px solid #111827;
+      margin-top:3px;
+    }
+
+    .options{
+      display:grid;
+      gap:5px;
+      margin-top:5px;
+    }
+
+    .option{
+      border:2px solid #d1d5db;
+      border-radius:10px;
+      padding:6px 8px;
+      font-weight:800;
+      background:#f9fafb;
+      font-size:12.4px;
+    }
+
+    .match-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:5px;
+      margin-top:5px;
+    }
+
+    .match-item{
+      border:2px dashed #9ca3af;
+      border-radius:10px;
+      padding:6px 8px;
+      background:#f9fafb;
+      font-weight:900;
+      min-height:32px;
+      font-size:12.4px;
+    }
+
+    .sentence-box{
+      background:#eef2ff;
+      border:2px solid #c7d2fe;
+      border-radius:12px;
+      padding:7px 8px;
+      font-weight:900;
+      margin:5px 0;
+      line-height:1.26;
+      font-size:12.4px;
+    }
+
+    .mini-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:6px;
+      margin-top:6px;
+    }
+
+    .type-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:6px;
+      margin-top:6px;
+    }
+
+    .type-card{
+      border:2px solid #d1d5db;
+      background:#fff;
+      border-radius:12px;
+      padding:7px;
+      text-align:center;
+      font-weight:900;
+      font-size:12.2px;
+    }
+
+    .draw-box{
+      height:52mm;
+      border:2px dashed #9ca3af;
+      border-radius:12px;
+      background:#f9fafb;
+      margin-top:7px;
+    }
+
+    .orientation{
+      font-size:12.2px;
+      line-height:1.28;
+    }
+
+    .footer{
+      position:relative;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:10px;
+      font-weight:900;
+      color:#374151;
+      z-index:2;
+      margin-top:auto;
+      padding-top:5px;
+    }
+
+    .page-number{
+      width:26px;
+      height:26px;
+      border:2px dashed var(--brown);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--brown);
+      background:#fff;
+    }
+
+    @media print{
+      body{ background:#fff; }
+      .topbar{ display:none; }
+
+      .page{
+        width:210mm;
+        min-height:297mm;
+        margin:0;
+        padding:9mm 10mm 14mm 10mm;
+        box-shadow:none;
+        page-break-after:always;
+        break-after:page;
+        overflow:visible;
+      }
+
+      .page:last-child{
+        page-break-after:auto;
+        break-after:auto;
+      }
+
+      @page{
+        size:A4;
+        margin:0;
+      }
+    }
+
+    @media screen and (max-width:1024px){
+      body{ padding:8px; }
+      .topbar{
+        width:100%;
+        max-width:100%;
+        margin:8px auto 12px auto;
+      }
+
+      .page{
+        width:100%;
+        max-width:100%;
+        min-height:auto;
+        margin:0 auto 12px auto;
+        padding:14px 14px 20px 14px;
+        overflow:visible;
+        page-break-after:auto;
+        break-after:auto;
+      }
+
+      .student-box,
+      .mini-grid,
+      .match-grid,
+      .type-grid{
+        grid-template-columns:1fr;
+      }
+
+      .page-number{
+        width:30px;
+        height:30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <strong>✍️ Apostila Falange — Redação Funcional - Avaliação 2</strong>
+    <button class="print-btn" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
+  </div>
+
+  <!-- PÁGINA 1 -->
+  <section class="page">
+    <div class="content">
+      <header class="header">
+        <div class="kicker">Apostila Falange — Projeto Integrado - Avaliação 2</div>
+        <h1>Frase com Sentido</h1>
+        <p class="subtitle">Quem faz • O que faz • Ponto final</p>
+        <div class="bars"><span class="bar brown"></span><span class="bar green"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar violet"></span></div>
+      </header>
+
+      <div class="student-box">
+        <div class="full line">Nome: </div>
+        <div class="line">Escola: </div>
+        <div class="line">Turma: </div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">📘 <span class="badge green">Assunto</span> Como nasce uma frase?</h2>
+        <div class="explain">
+          <p>Uma frase com sentido precisa mostrar <b>quem faz</b> e <b>o que faz</b>. Exemplo: <span class="highlight">O aluno lê.</span></p>
+          <p>Para ficar correta, a frase começa com <b>letra maiúscula</b> e termina com <b>ponto final</b>, <b>interrogação</b> ou <b>exclamação</b>.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">🧩 <span class="badge blue">Atividade 1</span> Quem faz? O que faz?</h2>
+        <p>Complete as frases com sentido.</p>
+        <div class="word-bank">
+          <span class="word">O aluno</span><span class="word">A professora</span><span class="word">Meu colega</span>
+          <span class="word">lê</span><span class="word">escreve</span><span class="word">explica</span>
+        </div>
+        <p><b>1.</b> __________________________ uma frase.</p>
+        <p><b>2.</b> __________________________ o texto.</p>
+        <p><b>3.</b> __________________________ a atividade.</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">✍️ <span class="badge gold">Atividade 2</span> Monte frases completas</h2>
+        <p>Use as partes para formar frases com sentido.</p>
+        <div class="match-grid">
+          <div class="match-item">Eu escrevo</div><div class="match-item">a atividade.</div>
+          <div class="match-item">A turma lê</div><div class="match-item">uma frase.</div>
+          <div class="match-item">O professor explica</div><div class="match-item">o texto.</div>
+        </div>
+      </section>
+    </div>
+    <footer class="footer"><span>Falange Educacional</span><span class="page-number">1</span><span>Uso pedagógico</span></footer>
+  </section>
+
+  <!-- PÁGINA 2 -->
+  <section class="page">
+    <div class="content">
+      <header class="header">
+        <div class="kicker">Tipos de frase</div>
+        <h1>Afirmativa, Negativa e Interrogativa</h1>
+        <p class="subtitle">Ler, reconhecer e transformar</p>
+        <div class="bars"><span class="bar brown"></span><span class="bar green"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar violet"></span></div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">🧠 <span class="badge gold">Atividade 3</span> Identifique o tipo</h2>
+        <div class="type-grid">
+          <div class="type-card">✅ Afirmativa<br><small>Eu estudo.</small></div>
+          <div class="type-card">⛔ Negativa<br><small>Eu não estudo hoje.</small></div>
+          <div class="type-card">❓ Interrogativa<br><small>Você estuda?</small></div>
+        </div>
+        <div class="options">
+          <div class="option">1) Eu não vou trabalhar hoje. &nbsp; ( ) afirmativa &nbsp; ( ) negativa &nbsp; ( ) interrogativa</div>
+          <div class="option">2) Você chegou cedo? &nbsp; ( ) afirmativa &nbsp; ( ) negativa &nbsp; ( ) interrogativa</div>
+          <div class="option">3) Eu gosto de café. &nbsp; ( ) afirmativa &nbsp; ( ) negativa &nbsp; ( ) interrogativa</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">✍️ <span class="badge blue">Atividade 4</span> Transforme as frases</h2>
+        <p><b>1.</b> Afirmativa: Eu trabalho hoje.</p>
+        <p>Negativa:</p>
+        <div class="big-line"></div>
+        <p><b>2.</b> Afirmativa: Você chegou cedo.</p>
+        <p>Interrogativa:</p>
+        <div class="big-line"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">🎯 <span class="badge orange">Atividade 5</span> Complete com a pontuação</h2>
+        <p>Use: <b>.</b> ponto final, <b>?</b> interrogação ou <b>!</b> exclamação.</p>
+        <div class="word-bank">
+          <span class="word">.</span><span class="word">?</span><span class="word">!</span>
+        </div>
+        <div class="sentence-box">1) Você trouxe o documento ____</div>
+        <div class="sentence-box">2) Que bom te ver aqui ____</div>
+        <div class="sentence-box">3) Eu cheguei cedo hoje ____</div>
+      </section>
+    </div>
+    <footer class="footer"><span>Falange Educacional</span><span class="page-number">2</span><span>Uso pedagógico</span></footer>
+  </section>
+
+  <!-- PÁGINA 3 -->
+  <section class="page">
+    <div class="content">
+      <header class="header">
+        <div class="kicker">Pontuação e revisão</div>
+        <h1>Corrigir para melhorar</h1>
+        <p class="subtitle">Maiúscula • Ponto • Clareza</p>
+        <div class="bars"><span class="bar brown"></span><span class="bar green"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar violet"></span></div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">🔎 <span class="badge violet">Atividade 6</span> Revisão rápida</h2>
+        <p>Reescreva a frase com letra maiúscula e ponto final.</p>
+        <div class="sentence-box">eu estudo para melhorar minha escrita</div>
+        <p><b>Frase corrigida:</b></p>
+        <div class="big-line"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">🔗 <span class="badge green">Atividade 7</span> Complete com conectivo</h2>
+        <p>Use o conectivo mais adequado.</p>
+        <div class="word-bank">
+          <span class="word">porque</span><span class="word">mas</span><span class="word">então</span>
+        </div>
+        <div class="sentence-box">1) Eu cheguei cedo, ____________________ queria terminar a tarefa.</div>
+        <div class="sentence-box">2) Eu estava cansado, ____________________ fiz a atividade.</div>
+        <div class="sentence-box">3) O texto estava confuso, ____________________ eu revisei.</div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">🧩 <span class="badge blue">Atividade 8</span> Ligue o conectivo ao sentido</h2>
+        <div class="match-grid">
+          <div class="match-item">porque</div><div class="match-item">mostra contraste</div>
+          <div class="match-item">mas</div><div class="match-item">mostra conclusão</div>
+          <div class="match-item">então</div><div class="match-item">explica o motivo</div>
+        </div>
+      </section>
+    </div>
+    <footer class="footer"><span>Falange Educacional</span><span class="page-number">3</span><span>Uso pedagógico</span></footer>
+  </section>
+
+  <!-- PÁGINA 4 -->
+  <section class="page">
+    <div class="content">
+      <header class="header">
+        <div class="kicker">Reescrita</div>
+        <h1>Melhorando o texto</h1>
+        <p class="subtitle">Evitar repetição e organizar ideias</p>
+        <div class="bars"><span class="bar brown"></span><span class="bar green"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar violet"></span></div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">🔁 <span class="badge orange">Atividade 9</span> Reescreva sem repetir tanto</h2>
+        <p>Leia o texto e reescreva deixando mais bonito.</p>
+        <div class="sentence-box">
+          Eu fui ao mercado. Eu comprei arroz. Eu comprei feijão. Eu voltei para casa.
+        </div>
+        <p><b>Reescrita:</b></p>
+        <div class="paragraph-line"></div>
+        <div class="paragraph-line"></div>
+        <div class="paragraph-line"></div>
+        <div class="paragraph-line"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">✅ <span class="badge green">Atividade 10</span> Checklist de revisão</h2>
+        <div class="options">
+          <div class="option">( &nbsp; ) Comecei com letra maiúscula.</div>
+          <div class="option">( &nbsp; ) Usei pontuação correta.</div>
+          <div class="option">( &nbsp; ) Evitei repetir a mesma palavra muitas vezes.</div>
+          <div class="option">( &nbsp; ) Meu texto ficou claro.</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">📝 <span class="badge blue">Atividade 11</span> Organize um parágrafo</h2>
+        <p>Use as ideias abaixo para escrever um parágrafo curto.</p>
+        <div class="sentence-box">
+          Ideia 1: Eu cheguei na escola.<br>
+          Ideia 2: Fiz uma atividade de escrita.<br>
+          Ideia 3: Aprendi a usar pontuação.
+        </div>
+        <p><b>Meu parágrafo:</b></p>
+        <div class="paragraph-line"></div>
+        <div class="paragraph-line"></div>
+        <div class="paragraph-line"></div>
+      </section>
+    </div>
+    <footer class="footer"><span>Falange Educacional</span><span class="page-number">4</span><span>Uso pedagógico</span></footer>
+  </section>
+
+  <!-- PÁGINA 5 -->
+  <section class="page">
+    <div class="content">
+      <header class="header">
+        <div class="kicker">Produção final</div>
+        <h1>Meu Texto Revisado</h1>
+        <p class="subtitle">3 a 5 frases com conectivo</p>
+        <div class="bars"><span class="bar brown"></span><span class="bar green"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar violet"></span></div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">🎯 <span class="badge red">Atividade 12</span> Produção final</h2>
+        <p>Escreva 3 a 5 frases sobre uma situação do seu dia. Use pelo menos um conectivo: <b>porque</b>, <b>mas</b> ou <b>então</b>.</p>
+        <div class="paragraph-line"></div>
+        <div class="paragraph-line"></div>
+        <div class="paragraph-line"></div>
+        <div class="paragraph-line"></div>
+        <div class="paragraph-line"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">📌 <span class="badge violet">Minha revisão final</span></h2>
+        <div class="options">
+          <div class="option">( &nbsp; ) Minha frase tem quem faz e o que faz.</div>
+          <div class="option">( &nbsp; ) Usei letra maiúscula no começo.</div>
+          <div class="option">( &nbsp; ) Usei ponto final, interrogação ou exclamação.</div>
+          <div class="option">( &nbsp; ) Usei conectivo quando precisei ligar ideias.</div>
+          <div class="option">( &nbsp; ) Reli meu texto antes de entregar.</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">📘 <span class="badge green">Orientação pedagógica</span></h2>
+        <div class="orientation">
+          <p>Esta apostila reúne frase com sentido, tipos de frase, pontuação, conectivos, reescrita, coesão e produção de mini-parágrafo.</p>
+          <p>As atividades digitais foram adaptadas para impressão, sem internet, áudio, botões, certificado ou computador.</p>
+          <p><b>Habilidades:</b> escrita funcional, organização da frase, pontuação, coesão textual, reescrita e revisão simples.</p>
+        </div>
+      </section>
+    </div>
+    <footer class="footer"><span>Falange Educacional</span><span class="page-number">5</span><span>Uso pedagógico</span></footer>
+  </section>
+
+</body>
+</html>
